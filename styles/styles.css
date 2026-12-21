@@ -156,6 +156,7 @@ a:hover { text-decoration: underline; }
 /* ---------- doodles ---------- */
 .topbar-inner, .news li, .section h2 { position: relative; }
 .doodle { position: absolute; pointer-events: none; user-select: none; }
+.topbar { overflow-x: clip; }   /* a hanger walking back in from the right edge never widens the page */
 .doodle-hang { top: calc(100% - 2px); width: 26px; }                   /* three hanging from the header line */
 .doodle-hang.h1 { right: 92px; }
 .doodle-hang.h2 { right: 62px; }
@@ -173,15 +174,7 @@ a:hover { text-decoration: underline; }
   70% { transform: translateY(-3px) rotate(-6deg); }
   85% { transform: translateY(0) rotate(3deg); }
 }
-.doodle-hang.fall { animation: doodle-fall 1.1s cubic-bezier(.5, 0, .9, .6) forwards; }
-@keyframes doodle-fall {
-  0%   { transform: translateY(0) rotate(0); opacity: 1; }
-  20%  { transform: translateY(-8px) rotate(-6deg); opacity: 1; }
-  70%  { opacity: 1; }
-  100% { transform: translateY(460px) rotate(120deg); opacity: 0; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .doodle-hang.fall { animation: doodle-fade 0.3s forwards; }
   .doodle-sit.struggle { animation: doodle-still 0.6s; }
   @keyframes doodle-still { to { transform: none; } }
   @keyframes doodle-fade { to { opacity: 0; } }

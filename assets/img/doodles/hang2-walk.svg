@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 76">
+  <style>
+    .all { animation: bob 0.18s ease-in-out infinite alternate; }
+    .leg { transform-box: view-box; animation: step 0.36s ease-in-out infinite alternate; }
+    .leg.l { transform-origin: 19px 60px; }
+    .leg.r { transform-origin: 25px 60px; animation-delay: -0.36s; }
+    .arm { transform-box: view-box; animation: pump 0.36s ease-in-out infinite alternate; }
+    .arm.l { transform-origin: 15px 50px; animation-delay: -0.36s; }
+    .arm.r { transform-origin: 29px 50px; }
+    .sweat { animation: drip 0.8s ease-in infinite; }
+    @keyframes bob  { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
+    @keyframes step { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+    @keyframes pump { from { transform: rotate(-45deg); } to { transform: rotate(45deg); } }
+    @keyframes drip { from { transform: translateY(0); opacity: 1; } to { transform: translateY(7px); opacity: 0; } }
+  </style>
+  <g class="all" stroke="#3b2a1a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- hurrying legs, feet on the line -->
+    <g class="leg l"><path d="M19 60 L18 72" fill="none"/><ellipse cx="16.5" cy="73" rx="3" ry="1.7" fill="#6b4a2b"/></g>
+    <g class="leg r"><path d="M25 60 L26 72" fill="none"/><ellipse cx="27.5" cy="73" rx="3" ry="1.7" fill="#6b4a2b"/></g>
+    <!-- arms pumping at the sides -->
+    <g class="arm l"><path d="M15 50 L9 59" fill="none"/><circle cx="8.3" cy="60.2" r="2.4" fill="#f3c98b"/></g>
+    <g class="arm r"><path d="M29 50 L35 59" fill="none"/><circle cx="35.7" cy="60.2" r="2.4" fill="#f3c98b"/></g>
+    <!-- body -->
+    <rect x="14" y="45" width="16" height="17" rx="7" fill="#d9a13a"/>
+    <!-- hood -->
+    <path d="M22 8 C12 16 6 27 8 37 C10 49 34 49 36 37 C38 27 32 16 22 8 Z" fill="#f2c14e"/>
+    <!-- face: flustered, in a hurry -->
+    <ellipse cx="22" cy="35" rx="10" ry="11" fill="#f3c98b"/>
+    <path d="M15.5 28.5 L19.5 30" fill="none"/><path d="M28.5 28.5 L24.5 30" fill="none"/>
+    <circle cx="18.6" cy="32.6" r="1.6" fill="#fff"/><circle cx="25.4" cy="32.6" r="1.6" fill="#fff"/>
+    <circle cx="18.2" cy="32.6" r=".7" fill="#222" stroke="none"/><circle cx="25" cy="32.6" r=".7" fill="#222" stroke="none"/>
+    <path d="M22 31 Q20.8 36.5 21.2 38.6 Q22.4 39.4 23.6 38.4" fill="none"/>
+    <ellipse cx="22" cy="42.6" rx="3" ry="2.6" fill="#c2566b"/>
+    <ellipse cx="22" cy="42.8" rx="1.7" ry="1.5" fill="#4a1d26" stroke="none"/>
+    <path class="sweat" d="M35.5 22 Q34 25.5 35.5 26.6 Q37 25.5 35.5 22 Z" fill="#9fd3f2" stroke="#4a86b0" stroke-width=".8"/>
+  </g>
+</svg>

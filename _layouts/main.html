@@ -35,15 +35,81 @@
     © {{ site.time | date: "%Y" }} {{ site.data.about.name }} · Last updated {{ site.time | date: "%b %Y" }}
   </footer>
   <script>
-    // Click a hanging doodle and it lets go: flails its arms, falls, spins and fades out.
+    // Click a hanging doodle and it lets go: flails its arms, falls, spins and drops out of view.
+    // A moment later it comes back from the right (by the CV link), hurrying along on top of the
+    // header line, then hops, grabs the line and rolls under it to hang again. It can be knocked
+    // off again at any point.
     document.querySelectorAll('.doodle-hang').forEach(function (el) {
-      var fallSrc = el.src.replace(/\.svg$/, '-fall.svg');
-      new Image().src = fallSrc;   // preload so the swap does not flicker
+      var hangSrc = el.src,
+          fallSrc = el.src.replace(/\.svg$/, '-fall.svg'),
+          walkSrc = el.src.replace(/\.svg$/, '-walk.svg');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var falling = false, anim = null, timer = null;
+      [fallSrc, walkSrc].forEach(function (u) { new Image().src = u; });   // preload: no flicker on swap
+
+      function stop() {
+        clearTimeout(timer);
+        if (anim) { anim.onfinish = null; anim.cancel(); anim = null; }
+      }
+
+      function walkBack() {
+        var bar = el.parentElement.getBoundingClientRect(), me = el.getBoundingClientRect();
+        var dx = Math.max(40, Math.round(Math.min(bar.right, window.innerWidth) - me.left));   // starts just past the right end
+        var up = Math.round(3 - el.offsetHeight * 0.97);   // feet on the header line instead of hanging below it
+        el.src = walkSrc;
+        el.style.opacity = '';
+        anim = el.animate([
+          { transform: 'translate(' + dx + 'px,' + up + 'px)', opacity: 0 },
+          { transform: 'translate(' + Math.round(dx * 0.85) + 'px,' + up + 'px)', opacity: 1, offset: 0.15 },
+          { transform: 'translate(0px,' + up + 'px)', opacity: 1 }
+        ], { duration: dx / 45 * 1000, easing: 'linear' });
+        anim.onfinish = function () {
+          // at its spot: hops up, grabs the line and rolls over it to hang underneath again
+          el.src = hangSrc;
+          el.style.transformOrigin = '50% 0';
+          anim = el.animate([
+            { transform: 'translateY(' + up + 'px) rotate(0deg)' },
+            { transform: 'translateY(' + (up - 14) + 'px) rotate(-20deg)', offset: 0.18, easing: 'ease-in' },
+            { transform: 'translateY(0px) rotate(-180deg)', offset: 0.4 },
+            { transform: 'translateY(0px) rotate(-385deg)', offset: 0.7 },
+            { transform: 'translateY(0px) rotate(-347deg)', offset: 0.82 },
+            { transform: 'translateY(0px) rotate(-368deg)', offset: 0.92 },
+            { transform: 'translateY(0px) rotate(-360deg)' }
+          ], { duration: 1200, easing: 'ease-out' });
+          anim.onfinish = function () { anim = null; el.style.transformOrigin = ''; };
+        };
+      }
+
       el.addEventListener('click', function () {
-        if (el.classList.contains('fall')) return;
+        if (falling) return;
+        falling = true;
+        var from = getComputedStyle(el).transform;   // where it is now, possibly walking back
+        from = from === 'none' ? '' : from + ' ';
+        stop();
+        el.style.transformOrigin = '';
         el.src = fallSrc;
-        el.classList.add('fall');
-        el.addEventListener('animationend', function () { el.remove(); }, { once: true });
+        anim = reduce
+          ? el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' })
+          : el.animate([
+              { transform: from + 'translateY(0) rotate(0)', opacity: 1 },
+              { transform: from + 'translateY(-8px) rotate(-6deg)', opacity: 1, offset: 0.2 },
+              { opacity: 1, offset: 0.7 },
+              { transform: from + 'translateY(460px) rotate(120deg)', opacity: 0 }
+            ], { duration: 1100, easing: 'cubic-bezier(.5, 0, .9, .6)', fill: 'forwards' });
+        anim.onfinish = function () {
+          el.style.opacity = '0';
+          stop();
+          falling = false;
+          timer = setTimeout(function () {
+            if (reduce) {
+              el.src = hangSrc;
+              el.style.opacity = '';
+              anim = el.animate([{ opacity: 0 }, { opacity: 1 }], 400);
+            } else {
+              walkBack();
+            }
+          }, 600);
+        };
       });
     });
 
