@@ -30,8 +30,7 @@ bio:
     as a research assistant at CITI, Academia Sinica, with Professor Jun-Cheng Chen.
 
 interests:
-  - Robot Learning
   - Embodied AI
-  - Social Robotics / HRI
-  - Vision-Language-Action Models
-  - 3D Scene Understanding
+  - Robot Learning
+  - 3D/4D World Modeling & Understanding
+  - Motion & Behavior Generation
