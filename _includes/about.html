@@ -4,7 +4,7 @@
   <div class="hero-text">
     <h1>{{ a.name }}</h1>
     <p class="hero-links">
-      {% for l in a.links %}<a href="{% if l.url contains '://' or l.url contains 'mailto:' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}">{{ l.name }}</a>{% unless forloop.last %}<span class="dot">·</span>{% endunless %}{% endfor %}
+      {% for l in a.links %}<a href="{% if l.url contains '://' or l.url contains 'mailto:' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% if l.url contains '.pdf' %}?v={{ site.time | date: '%s' }}{% endif %}{% endif %}">{{ l.name }}</a>{% unless forloop.last %}<span class="dot">·</span>{% endunless %}{% endfor %}
     </p>
     {% for p in a.bio %}<p>{{ p }}</p>{% endfor %}
     {% if a.interests %}
