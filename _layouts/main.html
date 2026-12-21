@@ -74,7 +74,7 @@
       function bounds() {
         var d = el.offsetWidth, maxX = h2.clientWidth - d - 4;
         var minX = (label ? label.offsetWidth : 0) + 16;
-        if (maxX - minX < d) minX = 0;              // narrow screens: use the whole line
+        if (minX > maxX) minX = maxX;               // narrow screens: no room, it just stomps in place
         return { min: minX, max: maxX, mid: (minX + maxX) / 2 };
       }
       function place(x) { el.style.left = x + 'px'; el.style.right = 'auto'; }
@@ -129,16 +129,17 @@
       var nextSwitch = performance.now() + rand(3000, 6500);
       function rand(a, b) { return a + Math.random() * (b - a); }
       function bounds() {
-        var wr = el.offsetWidth, wd = dl ? dl.offsetWidth : 0, max = h2.clientWidth - 4;
+        var wr = el.offsetWidth, wd = dl ? dl.offsetWidth : 0, max = h2.clientWidth - 2;
         var min = (label ? label.offsetWidth : 0) + 16;
-        if (max - min < (wr + wd) * 3) min = 0;
+        GAP = Math.round(wr * 0.9);                  // scales with the sprite size (smaller on phones)
+        if (min > max - wr - wd - GAP) min = Math.max(0, max - wr - wd - GAP);
         return { min: min, max: max, wr: wr, wd: wd };
       }
 
       function tick(now) {
         var b = bounds();
         var dlMin = b.min, dlMax = b.max - b.wd;        // deadline's left edge range
-        if (xd === null) { xd = rand(dlMin + 120, dlMax); xr = xd - GAP - b.wr; }
+        if (xd === null) { xd = rand(Math.min(dlMin + b.wr + GAP, dlMax), dlMax); xr = xd - GAP - b.wr; }
         var dt = last === null ? 0 : Math.min(0.05, (now - last) / 1000);
         last = now;
 

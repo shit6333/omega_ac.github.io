@@ -194,14 +194,25 @@ a:hover { text-decoration: underline; }
 
 /* ---------- mobile ---------- */
 @media (max-width: 680px) {
-  .topbar nav a { margin-left: 12px; font-size: 14px; }
-  .topbar nav a[href="#experience"] { display: none; }
-  .doodle-hang { display: none; }
+  /* header: the name is right below in the hero, so give the bar to the links */
+  .brand { display: none; }
+  .topbar-inner { justify-content: center; }
+  .topbar nav { display: flex; justify-content: space-between; width: 100%; }
+  .topbar nav a { margin-left: 0; font-size: 14px; }
+  .doodle-hang { width: 22px; }
+  .doodle-hang.h1 { right: 44px; }
+  .doodle-hang.h2 { right: 18px; }
+  .section h2 { font-size: 20px; }
+  .doodle-sit { width: 32px; top: -34px; right: 14px; }
+  .doodle-lie { width: 58px; right: 0; }
+  .doodle-run { width: 30px; }
+  .doodle-deadline { width: 46px; }
   .hero { flex-direction: column; gap: 18px; padding-top: 28px; }
   .hero-photo { width: 130px; height: 160px; }
   .pub { flex-direction: column; gap: 10px; }
   .pub-thumb { width: 100%; max-width: 320px; }
   .news li { flex-wrap: wrap; column-gap: 6px; row-gap: 0; }
   .news-date { width: 100%; }
+  .news-icon { margin-right: 0; }
   .exp li { flex-direction: column; gap: 0; }
 }
