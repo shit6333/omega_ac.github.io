@@ -5,7 +5,9 @@ name: Yen-Ku (Ricky) Yeh
 photo: assets/img/avatar.jpg
 
 links:
-  - name: Email
+  - name: NYCU Email
+    url: mailto:omega6333.noq.ii13@nycu.edu.tw
+  - name: Gmail
     url: mailto:omega6333.noq@gmail.com
   - name: CV
     url: assets/doc/Yen-Ku_Yeh_CV.pdf
