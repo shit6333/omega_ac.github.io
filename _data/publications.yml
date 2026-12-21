@@ -11,7 +11,7 @@
 - group: Under Review
   title: "Ident3R-SLAM: Identity-Persistent Online Open-Vocabulary Semantic-Instance SLAM from RGB Streams"
   authors: <b>Yen-Ku Yeh</b>, K.-P. Bui, Y.-H. Li, C.-C. Huang
-  venue: Under review, IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2027
+  venue: Under review at CVPR 2027
   venue_short: CVPR 2027
   image: assets/img/pubs/ident3r_slam.jpg
   video: assets/video/ident3r_slam.mp4
