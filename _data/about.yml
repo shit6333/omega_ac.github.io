@@ -1,0 +1,37 @@
+# ---------------------------------------------------------------------------
+# Header / bio. Edit freely; HTML is allowed in the paragraphs.
+# ---------------------------------------------------------------------------
+name: Yen-Ku (Ricky) Yeh
+photo: assets/img/avatar.jpg
+
+links:
+  - name: Email
+    url: mailto:omega6333.noq@gmail.com
+  - name: CV
+    url: assets/doc/Yen-Ku_Yeh_CV.pdf
+  - name: GitHub
+    url: https://github.com/shit6333
+  # - name: Scholar
+  #   url: https://scholar.google.com/citations?user=XXXX
+
+bio:
+  - >-
+    I'm an M.S. student in Artificial Intelligence at
+    <a href="https://www.nycu.edu.tw/">National Yang Ming Chiao Tung University (NYCU)</a>,
+    advised by Professor Ching-Chun Huang. I'm currently a visiting researcher in the
+    Social Robotics Group of the Yoshikawa Lab at
+    <a href="https://www.es.osaka-u.ac.jp/">The University of Osaka</a>,
+    working with Professor Yuichiro Yoshikawa.
+  - >-
+    My research is on robot learning and embodied AI: how robots perceive, reason about,
+    and act in physical and social environments. I'm currently working on socially aware
+    robot behavior with vision-language-action (VLA) models, and previously on online
+    semantic SLAM and 3D scene understanding. Before that, I worked on image restoration
+    as a research assistant at CITI, Academia Sinica, with Professor Jun-Cheng Chen.
+
+interests:
+  - Robot Learning
+  - Embodied AI
+  - Social Robotics / HRI
+  - Vision-Language-Action Models
+  - 3D Scene Understanding

@@ -1,0 +1,64 @@
+# ---------------------------------------------------------------------------
+# Publications, grouped on the page by `group` (in the order they first appear).
+# Mark your own name with <b>...</b>.
+# image: optional teaser, e.g. assets/img/pubs/blur2sharp.jpg (16:10 looks best).
+#        Without one, a tile showing `venue_short` is drawn instead.
+# video: optional looping thumbnail video (muted .mp4, H.264, a few MB), e.g.
+#        assets/video/ident3r.mp4; `image` then becomes its poster frame.
+# links: any number of {name, url}; the first link named "Project" (or else the
+#        first link) is also used for the title.
+# ---------------------------------------------------------------------------
+- group: Under Review
+  title: "Ident3R-SLAM: Identity-Persistent Online Open-Vocabulary Semantic-Instance SLAM from RGB Streams"
+  authors: <b>Yen-Ku Yeh</b>, K.-P. Bui, Y.-H. Li, C.-C. Huang
+  venue: Under review, IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2027
+  venue_short: CVPR 2027
+  image: assets/img/pubs/ident3r_slam.jpg
+  video: assets/video/ident3r_slam.mp4
+  links: []
+
+- group: "2026"
+  title: "Blur2Sharp: Human Novel Pose and View Synthesis with Generative Prior Refinement"
+  authors: C.-H. Lai, I-H. Lo, <b>Yen-Ku Yeh</b>, T.-N. Truong, C.-C. Huang
+  venue: IEEE/CVF Winter Conference on Applications of Computer Vision (WACV), 2026
+  venue_short: WACV 2026
+  image: assets/img/pubs/blur2sharp.jpg
+  links:
+    - name: Project
+      url: https://essen900718.github.io/Blur2Sharp/
+    - name: arXiv
+      url: https://arxiv.org/abs/2512.08215
+
+- group: "2026"
+  title: "ActiveSIGMA: Semantic Inconsistency-Guided Active Mapping"
+  authors: W.-C. Hsu*, Z.-X. Cai*, <b>Yen-Ku Yeh</b>, C.-C. Huang
+  venue: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS), SeMaNa Workshop, 2026
+  venue_short: IROS 2026 Workshop
+  note: "* Equal contribution"
+  image: assets/img/pubs/activesigma.jpg
+  links:
+    - name: Project
+      url: https://jimmy94828.github.io/ActiveSIGMA/
+    - name: Paper
+      url: https://federicorollo.github.io/SeMaNa-Workshop/papers/6_ActiveSIGMA_Semantic_Inconsi.pdf
+
+- group: "2025"
+  title: "Restore Anything Anywhere: Targeted Image Restoration with Object Segmentation and Text Guidance"
+  authors: <b>Yen-Ku Yeh</b>, C.-H. Yang, K.-T. Wu, Y.-T. Peng, C.-R. Huang, J.-C. Chen
+  venue: IEEE International Workshop on Multimedia Signal Processing (MMSP), 2025
+  venue_short: MMSP 2025
+  image: assets/img/pubs/restore_anything_anywhere.jpg
+  links:
+    - name: Paper
+      url: https://doi.org/10.1109/MMSP64401.2025.11324319
+
+- group: "2023"
+  title: "Reducing Computational Requirements of Image Dehazing Using Super-Resolution Networks"
+  authors: S.-E. Weng, <b>Y.-G. Ye</b>, Y.-C. Lin, S.-G. Miaou
+  venue: IEEE International Symposium on Computer, Consumer and Control (IS3C), 2023
+  venue_short: IS3C 2023
+  note: Y.-G. Ye is an alternative romanization of my name.
+  image: assets/img/pubs/is3c_dehazing.jpg
+  links:
+    - name: Paper
+      url: https://doi.org/10.1109/IS3C57901.2023.00094

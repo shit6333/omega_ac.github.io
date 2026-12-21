@@ -1,0 +1,16 @@
+{% assign a = site.data.about %}
+<section class="hero">
+  <img class="hero-photo" src="{{ a.photo | relative_url }}" alt="{{ a.name }}">
+  <div class="hero-text">
+    <h1>{{ a.name }}</h1>
+    <p class="hero-links">
+      {% for l in a.links %}<a href="{% if l.url contains '://' or l.url contains 'mailto:' %}{{ l.url }}{% else %}{{ l.url | relative_url }}{% endif %}">{{ l.name }}</a>{% unless forloop.last %}<span class="dot">·</span>{% endunless %}{% endfor %}
+    </p>
+    {% for p in a.bio %}<p>{{ p }}</p>{% endfor %}
+    {% if a.interests %}
+    <div class="chips">
+      {% for i in a.interests %}<span class="chip">{{ i }}</span>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>

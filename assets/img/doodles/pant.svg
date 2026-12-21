@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 52">
+  <!-- Bent over, hands on knees, panting. Faces right; feet on y≈50. -->
+  <style>
+    .breathe { transform-box: view-box; transform-origin: 25px 44px; animation: breathe 0.32s ease-in-out infinite alternate; }
+    .drop { animation: drip 0.9s ease-in infinite; }
+    .drop.b { animation-delay: -0.45s; }
+    @keyframes breathe { from { transform: translateY(0) scaleY(1); } to { transform: translateY(1.6px) scaleY(.96); } }
+    @keyframes drip { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(9px); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .breathe, .drop { animation: none; } }
+  </style>
+  <g stroke="#3b2a1a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- legs, slightly bent -->
+    <path d="M20 39 L18 44 L19 49" fill="none"/><path d="M28 39 L31 44 L30 49" fill="none"/>
+    <ellipse cx="20" cy="50" rx="3" ry="1.6" fill="#6b4a2b"/><ellipse cx="32" cy="50" rx="3" ry="1.6" fill="#6b4a2b"/>
+    <g class="breathe">
+      <!-- body leaning forward -->
+      <rect x="17" y="30" width="14" height="12" rx="6" fill="#3f9c8f" transform="rotate(25 24 36)"/>
+      <!-- arms down to the knees -->
+      <path d="M22 33 L18.5 43" fill="none"/><path d="M29 33 L31 43" fill="none"/>
+      <circle cx="18.5" cy="43.5" r="1.9" fill="#f3c98b"/><circle cx="31" cy="43.5" r="1.9" fill="#f3c98b"/>
+      <!-- drooping hood + head, lower and forward -->
+      <path d="M27 6 C21 11 17 18 18 25 C19 35 41 35 42 25 C43 18 36 10 27 6 Z" fill="#53b8aa" transform="rotate(18 30 24)"/>
+      <ellipse cx="31" cy="25" rx="8.4" ry="9" fill="#f3c98b"/>
+      <!-- exhausted face -->
+      <path d="M26 21 Q28 22.4 30 21" fill="none"/><path d="M32.5 21 Q34.5 22.4 36.5 21" fill="none"/>
+      <path d="M31.8 21.5 Q30.8 26 31.2 27.8 Q32.2 28.4 33.2 27.6" fill="none"/>
+      <ellipse cx="31.5" cy="31" rx="3.6" ry="3" fill="#4a1d26"/>
+      <path d="M30.2 32.4 Q31.4 36.5 33.2 33.2" fill="#f07c95" stroke="#b44a62" stroke-width="1"/>
+      <circle cx="25.8" cy="27.4" r="1.8" fill="#f2a0a0" stroke="none" opacity=".8"/><circle cx="37" cy="27.4" r="1.8" fill="#f2a0a0" stroke="none" opacity=".8"/>
+    </g>
+    <!-- sweat drops falling -->
+    <path class="drop" d="M22 14 Q20.6 17 22 18 Q23.4 17 22 14 Z" fill="#8fd3ff" stroke="#4a90c2" stroke-width=".8"/>
+    <path class="drop b" d="M40 12 Q38.6 15 40 16 Q41.4 15 40 12 Z" fill="#8fd3ff" stroke="#4a90c2" stroke-width=".8"/>
+    <!-- huff puffs -->
+    <g fill="none" stroke="#b7bec9" stroke-width="1"><path d="M43 29 q3 -2 6 0"/><path d="M44 33 q2.5 -1.6 5 0"/></g>
+  </g>
+</svg>

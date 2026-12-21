@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 52">
+  <!-- Runs to the right; flip with scaleX(-1). Feet touch y≈50. -->
+  <style>
+    .bob { transform-box: view-box; animation: bob 0.14s ease-in-out infinite alternate; }
+    .leg { transform-box: view-box; animation: stride 0.14s ease-in-out infinite alternate; }
+    .leg.l { transform-origin: 22px 39px; }
+    .leg.r { transform-origin: 27px 39px; animation-direction: alternate-reverse; }
+    .arm { transform-box: view-box; animation: stride 0.14s ease-in-out infinite alternate-reverse; }
+    .arm.l { transform-origin: 19px 31px; }
+    .arm.r { transform-origin: 30px 31px; animation-direction: alternate; }
+    @keyframes bob    { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+    @keyframes stride { from { transform: rotate(-45deg); } to { transform: rotate(45deg); } }
+    @media (prefers-reduced-motion: reduce) { .bob, .leg, .arm { animation: none; } }
+  </style>
+  <g stroke="#3b2a1a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <g class="leg l"><path d="M22 39 L21 48" fill="none"/><ellipse cx="23" cy="49.5" rx="3" ry="1.6" fill="#6b4a2b"/></g>
+    <g class="leg r"><path d="M27 39 L28 48" fill="none"/><ellipse cx="30" cy="49.5" rx="3" ry="1.6" fill="#6b4a2b"/></g>
+    <g class="bob" transform="rotate(8 25 30)">
+      <g class="arm l"><path d="M19 31 L15 38" fill="none"/><circle cx="14.6" cy="39" r="1.9" fill="#f3c98b"/></g>
+      <g class="arm r"><path d="M30 31 L34 38" fill="none"/><circle cx="34.4" cy="39" r="1.9" fill="#f3c98b"/></g>
+      <rect x="18" y="28" width="14" height="13" rx="6" fill="#3f9c8f"/>
+      <!-- hood, tip trailing behind -->
+      <path d="M14 3 C16 9 13 17 13 24 C14 34 37 34 38 24 C39 15 30 6 14 3 Z" fill="#53b8aa"/>
+      <ellipse cx="26.5" cy="23" rx="8.6" ry="9.2" fill="#f3c98b"/>
+      <!-- determined face looking right -->
+      <path d="M22 18 L26 19" fill="none"/><path d="M33 18 L29 19" fill="none"/>
+      <circle cx="24.6" cy="21" r=".9" fill="#222" stroke="none"/><circle cx="30.6" cy="21" r=".9" fill="#222" stroke="none"/>
+      <path d="M28.5 19.5 Q27.6 24 28 26 Q29 26.6 30 25.8" fill="none"/>
+      <ellipse cx="27.5" cy="29" rx="3.4" ry="2" fill="#c2566b"/>
+      <!-- sweat drop -->
+      <path d="M16 13 Q14.5 16 16 17 Q17.5 16 16 13 Z" fill="#8fd3ff" stroke="#4a90c2" stroke-width=".8"/>
+    </g>
+    <!-- speed lines -->
+    <g stroke="#b7bec9" stroke-width="1.1"><path d="M2 22 H9"/><path d="M4 28 H10"/><path d="M1 34 H7"/></g>
+  </g>
+</svg>

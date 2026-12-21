@@ -1,0 +1,22 @@
+# ---------------------------------------------------------------------------
+# News, newest first. One line each; HTML allowed in `text`.
+# icon: ⭐ papers · 🚀 starting something new (position, project) · 🎓 degrees
+# ---------------------------------------------------------------------------
+- date: 2026
+  icon: ⭐
+  text: <b>ActiveSIGMA</b> was accepted to the IROS 2026 SeMaNa Workshop.
+- date: Aug 2026
+  icon: 🚀
+  text: Started as a visiting researcher at the Yoshikawa Lab (Social Robotics Group), The University of Osaka 🇯🇵
+- date: 2025
+  icon: ⭐
+  text: <b>Blur2Sharp</b> was accepted to WACV 2026.
+- date: 2025
+  icon: ⭐
+  text: <b>Restore Anything Anywhere</b> was accepted to IEEE MMSP 2025.
+- date: Jun 2025
+  icon: 🚀
+  text: Joined an NSTC project on language-guided mobile manipulation, working on the system architecture and 3D mapping.
+- date: Sep 2024
+  icon: 🎓
+  text: Started my M.S. in Artificial Intelligence at NYCU.

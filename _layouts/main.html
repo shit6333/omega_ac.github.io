@@ -1,102 +1,193 @@
 <!DOCTYPE html>
-
 <html lang="en">
-    <head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="icon" href="{{ site.favicon | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/styles/styles.css' | relative_url }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top">{{ site.data.about.name }}</a>
+      <img class="doodle doodle-hang h1" src="{{ '/assets/img/doodles/hang.svg' | relative_url }}" alt="" aria-hidden="true">
+      <img class="doodle doodle-hang h2" src="{{ '/assets/img/doodles/hang2.svg' | relative_url }}" alt="" aria-hidden="true">
+      <nav>
+        <a href="#top">Home</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="{{ '/assets/doc/Yen-Ku_Yeh_CV.pdf' | relative_url }}">CV</a>
+      </nav>
+    </div>
+  </header>
 
-        <!-- Metadata -->
-        <meta charset="utf-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
-        <meta name="description" content="website"/>
-        <meta name="author" content="khang nguyen"/>
-        <title>{{ site.title }} | {{ site.info }}</title>
-        <link rel="icon" type="image/x-icon" href="{{ site.icon-pic }}"/>
-        
-        <!-- Font Awesome icons -->
-        <script src="https://use.fontawesome.com/releases/v5.15.3/js/all.js"></script>
-		
-        <!-- Google fonts-->
-        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">        
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-        <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet" type="text/css"/>
-        <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" type="text/css"/>
-        <link href="https://fonts.googleapis.com/css2?family=Fira+Code&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css">
+  <main class="wrap" id="top">
+    {{ content }}
+  </main>
 
-        <!-- Core theme CSS -->
-        <link href="styles/styles.css" rel="stylesheet"/>
+  <footer class="wrap footer">
+    © {{ site.time | date: "%Y" }} {{ site.data.about.name }} · Last updated {{ site.time | date: "%b %Y" }}
+  </footer>
+  <script>
+    // Click a hanging doodle and it lets go: flails its arms, falls, spins and fades out.
+    document.querySelectorAll('.doodle-hang').forEach(function (el) {
+      var fallSrc = el.src.replace(/\.svg$/, '-fall.svg');
+      new Image().src = fallSrc;   // preload so the swap does not flicker
+      el.addEventListener('click', function () {
+        if (el.classList.contains('fall')) return;
+        el.src = fallSrc;
+        el.classList.add('fall');
+        el.addEventListener('animationend', function () { el.remove(); }, { once: true });
+      });
+    });
 
-    </head>
+    // Click the sitting doodle and it struggles for a moment, then settles back down.
+    document.querySelectorAll('.doodle-sit').forEach(function (el) {
+      var calmSrc = el.src, struggleSrc = el.src.replace(/\.svg$/, '-struggle.svg');
+      new Image().src = struggleSrc;
+      el.addEventListener('click', function () {
+        if (el.classList.contains('struggle')) return;
+        el.src = struggleSrc;
+        el.classList.add('struggle');
+        el.addEventListener('animationend', function () {
+          el.classList.remove('struggle');
+          el.src = calmSrc;
+        }, { once: true });
+      });
+    });
 
-    <body>
+    // Click the sleeping doodle: it gets up angry, stomps to a random spot on the
+    // other half of the line, and lies back down. Click again to send it back.
+    document.querySelectorAll('.doodle-lie').forEach(function (el) {
+      var h2 = el.parentElement, label = h2.querySelector('.h2-label');
+      var lieSrc = el.src, walkSrc = el.src.replace(/\.svg$/, '-walk.svg');
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var busy = false;
+      new Image().src = walkSrc;
 
-        <!-- Moving particles -->
-        <canvas id="canvas"></canvas>
+      function bounds() {
+        var d = el.offsetWidth, maxX = h2.clientWidth - d - 4;
+        var minX = (label ? label.offsetWidth : 0) + 16;
+        if (maxX - minX < d) minX = 0;              // narrow screens: use the whole line
+        return { min: minX, max: maxX, mid: (minX + maxX) / 2 };
+      }
+      function place(x) { el.style.left = x + 'px'; el.style.right = 'auto'; }
 
-        <!-- Progress bar on top -->
-        <div class="progress-bar-container">
-            <div class="progress-bar" id="progressBar"></div>
-        </div>
+      el.addEventListener('click', function () {
+        if (busy) return;
+        busy = true;
+        var b = bounds(), from = el.offsetLeft, goLeft = from > b.mid;
+        var lo = goLeft ? b.min : b.mid + 10, hi = goLeft ? b.mid - 10 : b.max;
+        var to = Math.round(lo + Math.random() * Math.max(0, hi - lo));
+        if (reduce) { place(to); busy = false; return; }
 
-        <!-- Back to top button -->
-        <a id="back-to-top-button"></a>
+        el.src = walkSrc;
+        var flip = goLeft ? ' scaleX(-1)' : '';
+        var hop = el.animate([
+          { transform: 'translateY(0)' + flip },
+          { transform: 'translateY(-9px)' + flip },
+          { transform: 'translateY(0)' + flip }
+        ], { duration: 320, easing: 'ease-out' });
+        hop.onfinish = function () {
+          var walk = el.animate([
+            { transform: 'translateX(0)' + flip },
+            { transform: 'translateX(' + (to - from) + 'px)' + flip }
+          ], { duration: Math.max(700, Math.abs(to - from) / 0.12), easing: 'linear', fill: 'forwards' });
+          walk.onfinish = function () {
+            place(to);
+            el.src = lieSrc;
+            walk.cancel();
+            busy = false;
+          };
+        };
+      });
 
-        <!-- Toggle dark/light theme button -->
-        <button class="toggle-theme-button" onclick="toggleTheme()">☀️</button>
-        
-        <!-- Assitant icon saying about theme changes -->
-        <div class="popup-icon-container" id="popupIconContainer" draggable="true">
-            <div class="icon"><img src="{{ site.icon-pic }}" width="65" height="65"></div>
-            <div class="speech-balloon"></div>
-        </div>
-        
-        <!-- Dismissal area for assistant icon -->
-        <div class="dismissal-area" id="dismissalArea">&#10006;</div>
+      window.addEventListener('resize', function () {
+        if (!el.style.left) return;
+        var b = bounds();
+        place(Math.min(Math.max(el.offsetLeft, b.min), b.max));
+      });
+    });
 
-        <!-- Navigation bar -->
-        <!-- Fusion of jQuery slidebar (https://codepen.io/BeshoyRomany/pen/qmNPwN) and animated hamburger menu (https://codepen.io/amberweinberg/pen/yeqJgG) -->
-        <nav>
-            <a class="nav-toggle-btn" onclick="toggleNav()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </a>
-            <ul>
-                <li><p onclick="scrollToTopDiv('html')"><span class="emoji">🏡</span> <span class="text">home</span></p></li>
-                <li><p onclick="scrollToTopDiv('#updates')"><span class="emoji">📜</span> <span class="text">updates</span></p></li>
-                <li><p onclick="scrollToTopDiv('#research')"><span class="emoji">📚</span> <span class="text">publications</span></p></li>
-                <li><p onclick="scrollToTopDiv('#outreach')"><span class="emoji">🧩</span> <span class="text">outreach</span></p></li>
-                <li><p onclick="scrollToTopDiv('#resources')"><span class="emoji">⛏️</span> <span class="text">resources</span></p></li>
-                <li><p onclick="scrollToTopDiv('#gallery')"><span class="emoji">🖼️</span> <span class="text">gallery</span></p></li>
-            </ul>
-        </nav>
+    // A DEADLINE sign runs back and forth along the Publications rule with a doodle
+    // chasing it. The chaser now and then stops to pant; the deadline waits and
+    // bounces, taunting. When the deadline turns at an edge it hops over the chaser.
+    document.querySelectorAll('.doodle-run').forEach(function (el) {
+      var h2 = el.parentElement, label = h2.querySelector('.h2-label');
+      var dl = h2.querySelector('.doodle-deadline');
+      var runSrc = el.src, pantSrc = el.src.replace(/run\.svg$/, 'pant.svg');
+      new Image().src = pantSrc;
 
-        <!-- Content -->
-        <div class="container" style="padding-top: 3rem;">
-            {{ content }}
-        </div>
+      var GAP = 34, MAX_GAP = 70, DL_SPEED = 100, RUN_SPEED = 110;
+      var xd = null, xr = null, dirD = 1, faceR = 1, panting = false, last = null;
+      var nextSwitch = performance.now() + rand(3000, 6500);
+      function rand(a, b) { return a + Math.random() * (b - a); }
+      function bounds() {
+        var wr = el.offsetWidth, wd = dl ? dl.offsetWidth : 0, max = h2.clientWidth - 4;
+        var min = (label ? label.offsetWidth : 0) + 16;
+        if (max - min < (wr + wd) * 3) min = 0;
+        return { min: min, max: max, wr: wr, wd: wd };
+      }
 
-        <!-- Bootstrap core JS-->
-        <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
-        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+      function tick(now) {
+        var b = bounds();
+        var dlMin = b.min, dlMax = b.max - b.wd;        // deadline's left edge range
+        if (xd === null) { xd = rand(dlMin + 120, dlMax); xr = xd - GAP - b.wr; }
+        var dt = last === null ? 0 : Math.min(0.05, (now - last) / 1000);
+        last = now;
 
-        <!-- Isotope JS -->
-        <script src="https://cdn.jsdelivr.net/npm/isotope-layout@3.0.2/dist/isotope.pkgd.min.js"></script>
+        if (now > nextSwitch) {
+          panting = !panting;
+          el.src = panting ? pantSrc : runSrc;
+          nextSwitch = now + (panting ? rand(1200, 2600) : rand(3000, 7000));
+        }
 
-        <!-- OwlCarousel2 JS -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+        // where the chaser wants to be: just behind the deadline
+        var target = dirD > 0 ? xd - GAP - b.wr : xd + b.wd + GAP;
+        target = Math.min(Math.max(target, b.min), b.max - b.wr);
+        var lag = Math.abs(target - xr);
 
-        <!-- Axios JS -->
-        <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+        // deadline: runs unless it is too far ahead or the chaser is resting
+        var waiting = panting || lag > MAX_GAP;
+        if (!waiting) {
+          xd += dirD * DL_SPEED * dt;
+          if (xd <= dlMin) { xd = dlMin; dirD = 1; }
+          if (xd >= dlMax) { xd = dlMax; dirD = -1; }
+        }
 
-		<!-- Third party plugin JS-->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+        // chaser: heads for its target unless panting
+        if (!panting && lag > 0.5) {
+          var step = Math.min(lag, RUN_SPEED * dt);
+          faceR = target > xr ? 1 : -1;
+          xr += faceR * step;
+        }
+        xr = Math.min(Math.max(xr, b.min), b.max - b.wr);
 
-		<!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
+        // deadline hops when the chaser passes underneath; bounces while taunting
+        var centreGap = Math.abs((xd + b.wd / 2) - (xr + b.wr / 2));
+        var hop = Math.max(0, (b.wd / 2 + b.wr / 2) - centreGap) * 0.9;
+        var bounce = waiting && panting ? Math.abs(Math.sin(now / 160)) * 5 : 0;
 
-    </body>
+        el.style.transform = 'translateX(' + xr + 'px)' + (faceR < 0 ? ' scaleX(-1)' : '');
+        if (dl) dl.style.transform = 'translate(' + xd + 'px,' + -(hop + bounce) + 'px)';
+        requestAnimationFrame(tick);
+      }
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        // no motion: just park the pair at the right end of the rule
+        var b0 = bounds();
+        el.src = pantSrc;
+        el.style.transform = 'translateX(' + (b0.max - b0.wd - GAP - b0.wr) + 'px)';
+        if (dl) dl.style.transform = 'translateX(' + (b0.max - b0.wd) + 'px)';
+        return;
+      }
+      requestAnimationFrame(tick);
+    });
+  </script>
+</body>
 </html>

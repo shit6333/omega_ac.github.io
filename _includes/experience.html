@@ -1,0 +1,11 @@
+<section id="experience" class="section">
+  <h2><span class="h2-label">Experience &amp; Education</span><img class="doodle doodle-lie" src="{{ '/assets/img/doodles/lie.svg' | relative_url }}" alt="" aria-hidden="true"></h2>
+  <ul class="exp">
+    {% for e in site.data.experience %}
+    <li>
+      <div><strong>{{ e.place }}</strong><br><span class="muted">{{ e.role }}</span></div>
+      <span class="exp-date">{{ e.date }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 52">
+  <!-- Same 110x52 box as lie.svg so the two can swap in place. Faces right; flip with scaleX(-1). -->
+  <style>
+    .bob { transform-box: view-box; animation: bob 0.24s ease-in-out infinite alternate; }
+    .leg { transform-box: view-box; animation: step 0.24s ease-in-out infinite alternate; }
+    .leg.l { transform-origin: 52px 40px; }
+    .leg.r { transform-origin: 58px 40px; animation-direction: alternate-reverse; }
+    .arm { transform-box: view-box; animation: step 0.24s ease-in-out infinite alternate-reverse; }
+    .arm.l { transform-origin: 49px 32px; }
+    .arm.r { transform-origin: 61px 32px; animation-direction: alternate; }
+    .puff { transform-box: view-box; transform-origin: 74px 6px; animation: puff 0.5s ease-in-out infinite alternate; }
+    @keyframes bob  { from { transform: translateY(0); } to { transform: translateY(-1.5px); } }
+    @keyframes step { from { transform: rotate(-28deg); } to { transform: rotate(28deg); } }
+    @keyframes puff { from { transform: scale(.85); } to { transform: scale(1.15); } }
+    @media (prefers-reduced-motion: reduce) { .bob, .leg, .arm, .puff { animation: none; } }
+  </style>
+  <g stroke="#3b2a1a" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- legs (feet on the line at y≈50) -->
+    <g class="leg l"><path d="M52 40 L51 49" fill="none"/><ellipse cx="53" cy="50" rx="3" ry="1.6" fill="#6b4a2b"/></g>
+    <g class="leg r"><path d="M58 40 L59 49" fill="none"/><ellipse cx="61" cy="50" rx="3" ry="1.6" fill="#6b4a2b"/></g>
+    <g class="bob">
+      <!-- arms swinging -->
+      <g class="arm l"><path d="M49 32 L45 40" fill="none"/><circle cx="44.6" cy="41" r="1.9" fill="#f3c98b"/></g>
+      <g class="arm r"><path d="M61 32 L65 40" fill="none"/><circle cx="65.4" cy="41" r="1.9" fill="#f3c98b"/></g>
+      <!-- body -->
+      <rect x="48" y="29" width="14" height="13" rx="6" fill="#e88aa3"/>
+      <!-- hood -->
+      <path d="M55 1 C47 8 41 17 42 25 C43 35 67 35 68 25 C69 17 63 8 55 1 Z" fill="#f4a6b8"/>
+      <!-- angry face, looking right -->
+      <ellipse cx="56" cy="24" rx="8.6" ry="9.2" fill="#f3c98b"/>
+      <path d="M50.5 18.5 L55 20.5" fill="none"/><path d="M62.5 18.5 L58 20.5" fill="none"/>
+      <circle cx="53.4" cy="21.8" r=".9" fill="#222" stroke="none"/><circle cx="59.6" cy="21.8" r=".9" fill="#222" stroke="none"/>
+      <path d="M57 20.5 Q56 25 56.4 27 Q57.4 27.6 58.4 26.8" fill="none"/>
+      <path d="M52.6 30.2 Q56.5 27.4 60.4 30.2" fill="#c2566b"/>
+      <circle cx="51" cy="26.4" r="1.8" fill="#f07070" stroke="none" opacity=".8"/><circle cx="61.4" cy="26.4" r="1.8" fill="#f07070" stroke="none" opacity=".8"/>
+    </g>
+    <!-- anger mark -->
+    <g class="puff" stroke="#e0383e" stroke-width="1.6" fill="none">
+      <path d="M70 3 Q72.5 5 70 7"/><path d="M78 3 Q75.5 5 78 7"/><path d="M72 1 Q74 3.5 76 1"/><path d="M72 9 Q74 6.5 76 9"/>
+    </g>
+  </g>
+</svg>
