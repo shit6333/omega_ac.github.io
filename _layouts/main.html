@@ -54,7 +54,8 @@
 
       function walkBack() {
         var bar = el.parentElement.getBoundingClientRect(), me = el.getBoundingClientRect();
-        var dx = Math.max(40, Math.round(Math.min(bar.right, window.innerWidth) - me.left));   // starts just past the right end
+        // starts at the right end of the bar (by CV), kept inside the screen so the page never widens
+        var dx = Math.max(0, Math.round(Math.min(bar.right, document.documentElement.clientWidth) - me.right - 2));
         var up = Math.round(3 - el.offsetHeight * 0.97);   // feet on the header line instead of hanging below it
         el.src = walkSrc;
         el.style.opacity = '';

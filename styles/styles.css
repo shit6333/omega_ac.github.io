@@ -156,7 +156,6 @@ a:hover { text-decoration: underline; }
 /* ---------- doodles ---------- */
 .topbar-inner, .news li, .section h2 { position: relative; }
 .doodle { position: absolute; pointer-events: none; user-select: none; }
-.topbar { overflow-x: clip; }   /* a hanger walking back in from the right edge never widens the page */
 .doodle-hang { top: calc(100% - 2px); width: 26px; }                   /* three hanging from the header line */
 .doodle-hang.h1 { right: 92px; }
 .doodle-hang.h2 { right: 62px; }
@@ -187,7 +186,11 @@ a:hover { text-decoration: underline; }
 
 /* ---------- mobile ---------- */
 @media (max-width: 680px) {
-  /* header: the name is right below in the hero, so give the bar to the links */
+  /* header: the name is right below in the hero, so give the bar to the links.
+     It scrolls away with the page here: pinned, its hangers would sit on top of the
+     content at the right edge of a narrow screen. */
+  .topbar { position: relative; backdrop-filter: none; background: #fff; }
+  html { scroll-padding-top: 16px; }   /* no pinned bar to clear when jumping to a section */
   .brand { display: none; }
   .topbar-inner { justify-content: center; }
   .topbar nav { display: flex; justify-content: space-between; width: 100%; }
