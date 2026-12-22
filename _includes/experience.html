@@ -3,7 +3,7 @@
   <ul class="exp">
     {% for e in site.data.experience %}
     <li>
-      <div><strong>{{ e.place }}</strong><br><span class="muted">{{ e.role }}</span></div>
+      <div><strong>{% if e.url %}<a href="{{ e.url }}">{{ e.place }}</a>{% else %}{{ e.place }}{% endif %}</strong><br><span class="muted">{{ e.role }}</span></div>
       <span class="exp-date">{{ e.date }}</span>
     </li>
     {% endfor %}
