@@ -7,3 +7,17 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+
+# Blog: posts live in _posts/ (YYYY-MM-DD-slug.md) and are served at /blog/<slug>/.
+# They are listed only on /blog/ (the Blog link in the top bar), not on the home page.
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:title/

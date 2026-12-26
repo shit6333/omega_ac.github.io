@@ -1,0 +1,10 @@
+# ---------------------------------------------------------------------------
+# Blog categories, in the order they appear on /blog/.
+# A post picks one with `category: <key>` in its front matter.
+# ---------------------------------------------------------------------------
+intro: Notes on papers I've read, and the occasional ramble. Mostly written in Chinese.
+categories:
+  - key: paper
+    name: Paper Reading
+  - key: life
+    name: Ramblings

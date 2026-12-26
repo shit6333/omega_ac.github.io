@@ -1,0 +1,22 @@
+---
+layout: main
+title: Blog
+---
+<section class="section blog-index">
+  <h2>Blog</h2>
+  <p class="muted blog-intro">{{ site.data.blog.intro }}</p>
+  {% for c in site.data.blog.categories %}
+  {% assign posts = site.posts | where: "category", c.key %}
+  {% if posts.size > 0 %}
+  <h3 class="blog-cat">{{ c.name }}</h3>
+  <ul class="blog-list">
+    {% for p in posts %}
+    <li>
+      <span class="blog-date">{{ p.date | date: "%b %Y" }}</span>
+      <a href="{{ p.url | relative_url }}"{% if p.lang %} lang="{{ p.lang }}"{% endif %}>{{ p.title }}</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+  {% endfor %}
+</section>

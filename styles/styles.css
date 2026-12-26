@@ -212,3 +212,65 @@ a:hover { text-decoration: underline; }
   .news-icon { margin-right: 0; }
   .exp li { flex-direction: column; gap: 0; }
 }
+
+/* ---------- blog ---------- */
+.topbar nav a.active { color: var(--text); font-weight: 700; }
+.blog-intro { margin: -4px 0 8px; }
+.blog-cat { font-size: 17px; font-weight: 700; margin: 26px 0 8px; }
+.blog-list { list-style: none; margin: 0; padding: 0; }
+.blog-list li {
+  display: flex; gap: 18px; align-items: baseline;
+  padding: 9px 14px; border-left: 3px solid var(--line); background: var(--panel);
+  border-radius: 0 6px 6px 0; margin-bottom: 6px;
+}
+.blog-list li:hover { border-left-color: var(--accent); }
+.blog-date { flex: none; width: 70px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.post { max-width: 760px; margin: 36px auto 0; }
+.post-back { font-size: 14px; color: var(--muted); }
+.post-back:hover { color: var(--text); }
+.post-back-end { display: inline-block; margin-top: 36px; }
+.post-title { font-size: 28px; font-weight: 900; line-height: 1.3; margin: 10px 0 6px; }
+.post-meta { color: var(--muted); font-size: 14px; margin: 0 0 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.post-body { line-height: 1.85; overflow-wrap: anywhere; }
+.post-body :lang(zh-Hant), .post[lang="zh-Hant"] .post-body { letter-spacing: 0.01em; }
+.post-body h2 {
+  font-size: 21px; font-weight: 700; margin: 40px 0 14px;
+  padding: 2px 0 2px 12px; border-left: 4px solid var(--accent); line-height: 1.4;
+}
+.post-body h3 {
+  font-size: 18px; font-weight: 700; margin: 30px 0 12px;
+  padding-bottom: 6px; border-bottom: 1px solid var(--line);
+}
+.post-body h4 { font-size: 16px; font-weight: 700; margin: 24px 0 8px; color: var(--accent); }
+.post-body p { margin: 0 0 16px; }
+.post-body .paper-info {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 18px 4px; margin: 0 0 22px; font-size: 15px;
+}
+.post-body .paper-info-label {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); margin: 0 0 6px;
+}
+.post-body .paper-info ul { margin-bottom: 10px; }
+.post-body ul, .post-body ol { padding-left: 1.4em; margin: 0 0 14px; }
+.post-body li { margin: 2px 0; }
+.post-body hr { border: 0; border-top: 1px dashed var(--line); margin: 28px 0; }
+.post-body img { display: block; max-width: 100%; height: auto; margin: 18px auto; border-radius: 4px; }
+.post-body .img-row { display: flex; gap: 12px; align-items: center; justify-content: center; margin: 18px 0; }
+.post-body .img-row img { margin: 0; min-width: 0; flex: 1 1 0; }
+.post-body p:has(> img) { margin: 0; }
+.post-body .caption { text-align: center; font-size: 13px; color: var(--muted); margin: -8px 0 18px; }
+.post-body code { font-size: 0.9em; background: var(--panel); padding: 1px 5px; border-radius: 4px; }
+.post-body a { overflow-wrap: anywhere; }
+
+@media (max-width: 680px) {
+  .post { margin-top: 24px; }
+  .post-title { font-size: 23px; }
+  .post-body .img-row { flex-direction: column; }
+  .blog-list li { flex-direction: column; gap: 0; padding: 8px 12px; }
+  .blog-date { width: auto; }
+}
+@media (max-width: 360px) {
+  .topbar nav a { font-size: 12.5px; }
+}

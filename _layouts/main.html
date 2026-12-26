@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.title }}</title>
+  <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ site.description }}">
   <link rel="icon" href="{{ site.favicon | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,14 +14,16 @@
 <body>
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#top">{{ site.data.about.name }}</a>
+      <a class="brand" href="{{ '/' | relative_url }}">{{ site.data.about.name }}</a>
       <img class="doodle doodle-hang h1" src="{{ '/assets/img/doodles/hang.svg' | relative_url }}" alt="" aria-hidden="true">
       <img class="doodle doodle-hang h2" src="{{ '/assets/img/doodles/hang2.svg' | relative_url }}" alt="" aria-hidden="true">
       <nav>
-        <a href="#top">Home</a>
-        <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="#experience">Experience</a>
+        {% assign home = '/' | relative_url %}
+        <a href="{{ home }}#top">Home</a>
+        <a href="{{ home }}#news">News</a>
+        <a href="{{ home }}#publications">Publications</a>
+        <a href="{{ home }}#experience">Experience</a>
+        <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} class="active"{% endif %}>Blog</a>
         <a href="{{ '/assets/doc/Yen-Ku_Yeh_CV.pdf' | relative_url }}?v={{ site.time | date: '%s' }}">CV</a>
       </nav>
     </div>
